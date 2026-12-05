@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APNA STORE</title>
+<style>
+body{margin:0;font-family:Arial;background:#f4f5f7}
+header{background:#087b45;color:white;padding:20px;text-align:center}
+.search{padding:12px;width:85%;margin:15px;border:1px solid #ddd;border-radius:8px}
+h2{text-align:center;color:#087b45}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.product{background:white;padding:15px;border-radius:10px;text-align:center}
+.product h3{font-size:17px}
+button{background:#087b45;color:white;border:0;padding:10px;border-radius:7px}
+footer{text-align:center;padding:20px;color:#555}
+</style>
+</head>
+<body>
+<header>
+<h1>🛍️ APNA STORE</h1>
+<p>आपकी अपनी ऑनलाइन शॉपिंग दुकान</p>
+</header>
+
+<center>
+<input class="search" placeholder="अपना सामान खोजें..." oninput="searchProducts(this.value)">
+</center>
+
+<h2>हमारे प्रोडक्ट</h2>
+
+<div class="products" id="products">
+<div class="product"><h3>👕 कपड़े</h3><p>नए फैशन के कपड़े</p><button onclick="order('कपड़े')">ऑर्डर करें</button></div>
+<div class="product"><h3>👟 जूते</h3><p>सभी प्रकार के जूते</p><button onclick="order('जूते')">ऑर्डर करें</button></div>
+<div class="product"><h3>📱 मोबाइल</h3><p>मोबाइल और एक्सेसरीज</p><button onclick="order('मोबाइल')">ऑर्डर करें</button></div>
+<div class="product"><h3>🏠 घरेलू सामान</h3><p>घर की जरूरत का सामान</p><button onclick="order('घरेलू सामान')">ऑर्डर करें</button></div>
+</div>
+
+<footer>
+<p>APNA STORE में आपका स्वागत है ❤️</p>
+</footer>
+
+<script>
+function order(item){
+alert("आपने "+item+" चुना है। WhatsApp ऑर्डर सुविधा जल्द जोड़ी जाएगी।");
+}
+function searchProducts(value){
+document.querySelectorAll('.product').forEach(p=>{
+p.style.display=p.innerText.toLowerCase().includes(value.toLowerCase())?'block':'none';
+});
+}
+</script>
+</body>
+</html>
